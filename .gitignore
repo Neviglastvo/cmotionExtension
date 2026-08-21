@@ -1,0 +1,15 @@
+node_modules
+.output
+.wxt
+.tmp
+*.zip
+*.crx
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json

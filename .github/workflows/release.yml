@@ -1,0 +1,46 @@
+name: Build release ZIP
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+
+      - name: Install
+        run: bun ci
+
+      - name: Verify tag matches package version
+        run: >-
+          bun -e 'const expected = `v${require("./package.json").version}`;
+          if (process.env.GITHUB_REF_NAME !== expected) {
+          throw new Error(`Tag ${process.env.GITHUB_REF_NAME} must equal ${expected}`) }'
+
+      - name: Typecheck
+        run: bun run compile
+
+      - name: Test
+        run: bun run test
+
+      - name: Build store ZIP
+        run: bun run zip
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: .output/*.zip
+          generate_release_notes: true
