@@ -41,7 +41,10 @@ review as public items.
 
 > Stores one boolean global toggle in chrome.storage.sync so the user's choice survives restarts and can sync through their Chrome profile. No developer or third-party server receives it.
 
-Remote code: select `No, I am not using remote code.`
+Remote code: select `No, I am not using remote code.` If the Dashboard still
+requires a justification, enter:
+
+> Force Motion does not use remote code. All executable JavaScript and CSS is bundled in the uploaded extension package. It does not download or execute remote scripts, modules, WebAssembly, or strings as code, and it does not use eval() or new Function().
 
 ## Privacy answers
 
@@ -76,8 +79,16 @@ Current public Chrome documentation requires:
 The public listing guide ambiguously lists a YouTube promo video among required
 assets, while the dedicated image guide says only the icon, small promo tile,
 and screenshot are mandatory. Treat the live Dashboard validation as
-authoritative. No screenshot or promo tile is committed because store imagery
-must show the actual manually verified Chrome UI and warning bar.
+authoritative. Ready-to-upload listing artwork is committed under
+`store-assets/`:
+
+- `icon-128.png` for the store icon field;
+- `screenshot-1-on-1280x800.png` and
+  `screenshot-2-off-1280x800.png` for screenshots;
+- `small-promo-440x280.png` for the small promotional tile.
+
+The screenshots accurately illustrate the popup states and required
+`matchMedia()` results. Complete the manual Chrome checks before uploading them.
 
 ## Review risk
 
