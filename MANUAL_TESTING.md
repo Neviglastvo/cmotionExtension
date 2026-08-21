@@ -5,6 +5,12 @@ animations disabled. Record the Chrome version and results before publishing.
 
 ## Setup
 
+For a quick development check, run `bun run dev:test`. It starts the test page
+on a free local port, launches Chrome with the development extension, and opens
+the page automatically.
+
+For a production-build check:
+
 1. Run `bun install`, `bun run compile`, `bun run test`, `bun run build`, and
    `bun run zip`.
 2. Run `bun run manual:serve` and leave it running.
@@ -15,14 +21,19 @@ animations disabled. Record the Chrome version and results before publishing.
 
 The page captures values in the earliest inline script, reports current values,
 and embeds `http://127.0.0.1:4173/child` as a cross-origin child-frame check.
+It also includes a blue-dot hover lane whose movement is defined only inside a
+`prefers-reduced-motion: no-preference` media query.
 
 ## Required cases
 
 - [ ] Fresh install defaults OFF and does not show the debugger warning bar.
 - [ ] OFF: top and child report the native Windows setting (`reduce = true`,
       `no-preference = false`).
+- [ ] OFF: hovering or focusing the blue-dot lane does not move the dot.
 - [ ] Turn ON: already-open top and child update to `reduce = false`,
       `no-preference = true` without a reload.
+- [ ] ON: hovering or focusing the blue-dot lane moves the dot smoothly from
+      left to right.
 - [ ] The Chrome warning bar appears. Record its exact wording and controls.
 - [ ] Reload and navigate between two HTTP(S) pages while ON; current values stay
       overridden. Compare the page's earliest-inline values to current values to

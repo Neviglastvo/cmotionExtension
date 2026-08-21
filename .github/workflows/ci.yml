@@ -31,8 +31,10 @@ jobs:
 
       - name: Build and package
         run: |
+          bun run build:ui
           bun run build
           bun run zip
+          bun run check:production
 
       - name: Upload Chrome Web Store ZIP
         uses: actions/upload-artifact@v7

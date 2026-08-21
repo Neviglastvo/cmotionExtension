@@ -58,16 +58,43 @@ a GitHub Actions artifact named `force-motion-chrome-store-package` for 30 days.
 (for example, `v1.0.0`) additionally creates a GitHub Release containing that
 same store ZIP.
 
-For development:
+For normal popup UI work, run:
 
 ```bash
 bun run dev
 ```
 
+This opens an always-visible browser page with React Fast Refresh. The toggle
+uses local preview storage, so UI work does not require extension APIs and the
+page stays open while files change.
+
+For the real extension in a dedicated Chrome profile, run:
+
+```bash
+bun run dev:extension
+```
+
+WXT opens Chrome with the unpacked development extension installed and reloads
+it as source files change. The reusable profile lives under `.wxt/chrome-data`.
+Use `Alt+R` if Chrome needs an explicit extension reload.
+
+For the complete functional test setup, run one command:
+
+```bash
+bun run dev:test
+```
+
+This starts the media-query test page, launches the real extension in Chrome,
+and opens the test page automatically. Hover the blue-dot lane for an immediate
+visual check: it moves only while the page sees `no-preference`. The test server
+also reloads when its source changes. Stop either development mode with
+`Ctrl+C`.
+
 ## Manual verification
 
 Do not open DevTools to check the media query: doing so intentionally detaches
-Force Motion. Start the included page instead:
+Force Motion. Prefer the combined command above, or start only the included
+page with:
 
 ```bash
 bun run manual:serve

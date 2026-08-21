@@ -1,0 +1,13 @@
+.dev-test-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dev-test-link:hover {
+  text-decoration: underline;
+}

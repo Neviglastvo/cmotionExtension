@@ -5,6 +5,7 @@ type Observation = {
 };
 
 const observations: Record<string, Observation> = {};
+const port = Number(process.env.FORCE_MOTION_TEST_PORT ?? 4173);
 
 const page = (label: string, includeFrame: boolean) => `<!doctype html>
 <html lang="en">
@@ -18,6 +19,34 @@ const page = (label: string, includeFrame: boolean) => `<!doctype html>
       output { display: grid; gap: 8px; padding: 16px; border: 1px solid GrayText; border-radius: 8px; }
       iframe { width: 100%; min-height: 240px; margin-top: 24px; border: 1px solid GrayText; }
       .pass { color: #16a34a; } .fail { color: #dc2626; }
+      .motion-check { margin-top: 24px; }
+      .motion-check h2 { margin-bottom: 4px; }
+      .motion-check p { margin-top: 0; color: GrayText; }
+      .motion-lane {
+        position: relative;
+        height: 64px;
+        border: 1px solid GrayText;
+        border-radius: 999px;
+        background: color-mix(in srgb, CanvasText 6%, Canvas);
+        outline-offset: 3px;
+      }
+      .motion-dot {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #2563eb;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .motion-dot { transition: left 600ms cubic-bezier(.22, 1, .36, 1), transform 600ms ease; }
+        .motion-lane:hover .motion-dot,
+        .motion-lane:focus-visible .motion-dot {
+          left: calc(100% - 54px);
+          transform: rotate(360deg);
+        }
+      }
     </style>
     <script>
       window.initialMotion = {
@@ -30,7 +59,14 @@ const page = (label: string, includeFrame: boolean) => `<!doctype html>
     <h1>${label}</h1>
     <p>This page reports media-query values without opening DevTools.</p>
     <output id="results"></output>
-    ${includeFrame ? '<iframe title="cross-origin child" src="http://127.0.0.1:4173/child"></iframe>' : ''}
+    <section class="motion-check">
+      <h2>Hover motion check</h2>
+      <p>Hover or focus the lane. The blue dot moves only when this page sees no-preference.</p>
+      <div class="motion-lane" tabindex="0" aria-label="Motion preference animation test">
+        <span class="motion-dot"></span>
+      </div>
+    </section>
+    ${includeFrame ? `<iframe title="cross-origin child" src="http://127.0.0.1:${port}/child"></iframe>` : ''}
     <script>
       const reduce = matchMedia('(prefers-reduced-motion: reduce)');
       const noPreference = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -64,7 +100,7 @@ const page = (label: string, includeFrame: boolean) => `<!doctype html>
 </html>`;
 
 Bun.serve({
-  port: 4173,
+  port,
   async fetch(request) {
     const { pathname } = new URL(request.url);
     if (pathname === '/status') {
@@ -86,4 +122,4 @@ Bun.serve({
   },
 });
 
-console.log('Force Motion test page: http://localhost:4173');
+console.log(`Force Motion test page: http://localhost:${port}`);

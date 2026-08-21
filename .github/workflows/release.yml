@@ -39,6 +39,9 @@ jobs:
       - name: Build store ZIP
         run: bun run zip
 
+      - name: Check production bundle
+        run: bun run check:production
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
